@@ -1,6 +1,8 @@
 // src/components/ProfileCard.jsx
+import { useState } from "react";
 
 function ProfileCard({ name, role, bio }) {
+    const [likes, setllikes] = useState(0);
   return (
     <div
       style={{
@@ -16,7 +18,12 @@ function ProfileCard({ name, role, bio }) {
         <strong>Role:</strong> {role}
       </p>
       <p>{bio}</p>
+
+      <button onClick={() => setllikes(likes + 1)}>
+        ❤️ Like: {likes}
+      </button>
     </div>
+    
   );
 }
 

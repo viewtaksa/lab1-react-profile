@@ -1,7 +1,19 @@
 // src/App.jsx
+import { useState,useEffect } from "react";
 import ProfileCard from "./components/ProfileCard";
 
 function App() {
+  const [githubData, setGithubData] = useState(null);
+  const username = "viewtaksa";
+
+  useEffect(()=>{
+    fetch('https://api.github.com/users/${username}')
+    .then(res => res.json())
+    .then(data => {
+      setGithubData(data);
+    })
+    .catch(err => console.error(err));
+  },[]);
   return (
     <div
       style={{
@@ -25,6 +37,17 @@ function App() {
         role="Guest Developer"
         bio="I love coding and learning new things."
       />
+      <h1>My First React App</h1>
+
+      {githubData ? (
+        <ProfileCard
+        name={githubData.name || githubData.login}
+        role="GitHub User"
+        bio={githubData.bio ||"No bio available"}
+        />
+      ):(
+        <p> Loading data from Github...</p>
+      )}
     </div>
   );
 }
